@@ -36,3 +36,31 @@ For example:
 `["invite", "player"]`
 
 Check ArgumentValidator for the **#getValidators** method
+
+## Registering arguments
+Add the argument on the **#getArguments** method on your command class.
+
+```java
+public class HelpCommand extends Command {
+
+    protected HelpCommand(Plugin plugin) {
+        super(plugin, "help");
+    }
+
+    @Override
+    public List<CommandArgument> getArguments() {
+        return Collections.singletonList(new TwoArgument(getPlugin())); // or Arrays.asList() if there's more than 1 argument.
+    }
+
+    @Override
+    public void onErrorResponse(CommandSender sender, String[] args, String errorMessage) {
+    }
+
+    @Override
+    public boolean onExecute(CommandSender sender, String[] args) {
+        sender.sendMessage("Help: .......");
+        return true;
+    }
+
+}
+```
