@@ -67,3 +67,6 @@ version: 1.1.0
 ```
 
 and the plugin will update all existing files to the new plugin version.
+
+## Providers
+Check [this](https://github.com/Warsade-Development/WarsadeCore/tree/master/src/main/java/com/warsade/core/config/providers) for more info.
