@@ -105,7 +105,7 @@ the layout should be exactly as a minecraft inventory and need to match the amou
 ## MenuConfig
 For the MenuConfig implementation, check [MenuConfig class](https://github.com/Warsade-Development/WarsadeCore/blob/master/src/main/java/com/warsade/core/config/providers/MenuConfig.java)
 <br>
-In the config file, follow this structure for menu configuration:
+In the config file, follow this structure for the menu configuration:
 ```
 Menus:
   testMenuConfig:
