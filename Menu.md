@@ -103,7 +103,26 @@ layout is used to define where paginated items will be placed.
 the layout should be exactly as a minecraft inventory and need to match the amount of rows from the MenuConfig class.
 
 ## MenuConfig
-Check [MenuConfig class](https://github.com/Warsade-Development/WarsadeCore/blob/master/src/main/java/com/warsade/core/config/providers/MenuConfig.java)
+For the MenuConfig implementation, check [MenuConfig class](https://github.com/Warsade-Development/WarsadeCore/blob/master/src/main/java/com/warsade/core/config/providers/MenuConfig.java)
+<br>
+In the config file, follow this structure for menu configuration:
+```
+Menus:
+  testMenuConfig:
+    name: "Menu name"
+    rows: 3
+    items: # this won't be added automatically to the menu, you'll need to get all items throught Menu#getMenuConfig().getItems() and attach them menually.
+      default:
+        name: "Item name"
+        lore:
+          - ""
+          - "Item lore"
+          - ""
+        id: "STONE"
+        data: 0
+        glow: false
+        slot: 3
+```
 
 ## Menu methods
 ```java
@@ -152,4 +171,18 @@ To open the menu you can use:
 new TestNormalMenu().openInventory(player);
 // or with a menu value
 new TestNormalMenu().openInventory(player, value);
+```
+
+## Registering menus
+Menus need to be registered. [CorePlugin](https://github.com/Warsade-Development/WarsadeCore/blob/master/src/main/java/com/warsade/core/CorePlugin.java) class provides the method to register a new menu:
+<br>
+`registerMenus(Menu<?>... menus)`
+<br>
+
+In your main class, add the following:
+```java
+        registerMenus(
+                new TestNormalMenu(new MenuConfig(Config config, "testMenuConfig")),
+                new TestPaginatedMenu(new MenuConfig(Config config, "paginatedMenuConfig"))
+        );
 ```
