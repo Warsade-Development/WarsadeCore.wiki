@@ -35,7 +35,7 @@ For example:
 <br>
 `["invite", "player"]`
 
-Check ArgumentValidator for the **#getValidators** method
+Check [ArgumentValidator](https://github.com/Warsade-Development/WarsadeCore/wiki/Argument-validators) for the **#getValidators** method
 
 ## Registering arguments
 Add the argument on the **#getArguments** method of your command class.
