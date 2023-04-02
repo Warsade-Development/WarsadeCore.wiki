@@ -58,7 +58,7 @@ public class TestPaginatedMenu extends PaginatedMenu<Player, Void> {
         super(menuConfig,
                 "XXXXXXXXX",
                 "XOOOOOOOX",
-                "XXXXXXXXX"
+                "XXX<X>XXX"
         );
     }
 
@@ -99,6 +99,10 @@ layout is used to define where paginated items will be placed.
 **X** = the slot to ignore
 <br>
 **O** = the slot to place the item
+<br>
+**<** = the slot to place the previous page item
+<br>
+**>** = the slot to place the item next page item
 <br>
 the layout should be exactly as a minecraft inventory and need to match the amount of rows from the MenuConfig class.
 
