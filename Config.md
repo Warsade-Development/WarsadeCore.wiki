@@ -14,6 +14,16 @@ an example to create the settings and storage files:
     settings.load();
 ```
 
+to use Config as a FileConfiguration, use the **#get()** method:
+```java
+FileConfiguration config = settings.get();
+config.getString()...
+config.getInt()...
+config.set()...
+```
+and to save the file, use the **#save()** method:
+`settings.save();`
+
 ## Versioning
 The config version is set to 1.0.0 by default. Every time the load method is called, it'll check if the version specified in the file and the plugin version matches, if not, it'll update the file with new values (if there's one) automatically.
 
