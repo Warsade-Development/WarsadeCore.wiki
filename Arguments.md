@@ -38,7 +38,7 @@ For example:
 Check ArgumentValidator for the **#getValidators** method
 
 ## Registering arguments
-Add the argument on the **#getArguments** method on your command class.
+Add the argument on the **#getArguments** method of your command class.
 
 ```java
 public class HelpCommand extends Command {
