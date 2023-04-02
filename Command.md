@@ -26,7 +26,7 @@ public class HelpCommand extends Command {
     }
 }
 ```
-Check Arguments for **#getArguments()** and **#onErrorResponse()** methods.
+Check [Arguments](https://github.com/Warsade-Development/WarsadeCore/wiki/Arguments) for **#getArguments()** and **#onErrorResponse()** methods.
 
 ## Registering a command:
 ```java
