@@ -1,6 +1,6 @@
 ## Implementation
 All menus implements the [Menu<T> interface](https://github.com/Warsade-Development/WarsadeCore/blob/master/src/main/java/com/warsade/core/menu/Menu.java), T is used to get the value that your menu works with.
-For example, if I have a menu that needs a Guild to set items, <T> will be <Guild>. You can leave it as **Void** if you don't want to specify a value for this menu.
+For example, if I have a menu that needs a Guild to set items, T will be Guild. You can leave it as **Void** if you don't want to specify a value for this menu.
 
 The Menu implementation uses [Inventory-Framework](https://github.com/DevNatan/inventory-framework) in the background, check it out if you want more details.
 
