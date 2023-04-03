@@ -24,6 +24,8 @@ For this example, I'll use the implementation in the guild plugin:
 ```java
 GuildDatabaseManager databaseManager = new GuildDatabaseManager(this).initDatabase(new DatabaseConfig(FileConfiguration storageFile));
 // do whatever you want with your database manager implementation
+Database database = databaseManager.getDatabase();
+// use database to do sql things, shuch as saving, deleting and loading data
 ```
 
 Check [DatabaseConfig](https://github.com/Warsade-Development/WarsadeCore/blob/master/src/main/java/com/warsade/core/config/providers/DatabaseConfig.java) and [storage.yml](https://github.com/Warsade-Development/WarsadeGuild/blob/master/src/main/resources/storage.yml) to see how to create one.
