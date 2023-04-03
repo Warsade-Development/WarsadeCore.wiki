@@ -4,6 +4,13 @@ Check [MySQLDatabaseImpl](https://github.com/Warsade-Development/WarsadeCore/blo
 
 You can create new storage types by extending the Database class. Not needed if you just want to use MySQL or SQLite.
 
+Database connection is handled automatically, you'll just need to use the default sql methods:
+```java
+boolean execute(String sql)
+int executeUpdate(String sql)
+ResultSet executeQuery(String sql)
+```
+
 ## DatabaseManager
 This is used to open the database connection and handle it.
 <br>
