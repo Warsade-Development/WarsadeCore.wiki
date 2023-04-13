@@ -3,16 +3,28 @@ Welcome to the WarsadeCore wiki!
 ## Adding the core to your project
 With maven:
 ```
+<repositories>
+   <repository>
+     <id>core-repository</id>
+     <url>https://maven.pkg.github.com/warsade-development/warsadecore</url>
+   </repository>
+</repositories>
+
 <dependency>
   <groupId>com.warsade.core</groupId>
   <artifactId>core</artifactId>
-  <version>1.2.0</version>
+  <version>VERSION</version>
 </dependency>
 ```
 With gradle:
 ```
-compileOnly("com.warsade.core:core:1.2.0")
+repositories {
+    maven { url = uri("https://maven.pkg.github.com/warsade-development/warsadecore") }
+}
+
+compileOnly("com.warsade.core:core:VERSION")
 ```
+For the latest version, check [package info](https://github.com/Warsade-Development/WarsadeCore/packages/1828272)
 
 ## CorePlugin
 After adding the core to your project, you'll need to use the "CorePlugin" class to be able to use the core features.
