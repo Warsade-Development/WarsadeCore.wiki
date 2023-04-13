@@ -8,7 +8,9 @@ Database connection is handled automatically, you'll just need to use the defaul
 ```java
 boolean execute(String sql)
 int executeUpdate(String sql)
-ResultSet executeQuery(String sql)
+ResultSet executeQuery(String sql, Consumer<ResultSet> -> {
+// do whatever you want with the result set
+});
 ```
 
 ## DatabaseManager
