@@ -160,12 +160,12 @@ public class TestNormalMenu extends NormalMenu<Void> {
     @Override
     public Consumer<MenuContext> onOpen(Player player, Void data) {
         return menuContext -> {
-            attachSlot(new MenuSlotImpl(1, new ItemBuilder(Material.STONE).build(), onSlotClick -> {
+            attachSlot(new MenuSlotImpl<Void>(1, new ItemBuilder(Material.STONE).build(), onSlotClick -> {
                 // called when the player clicks on this slot
             }), menuContext);
             // ^ will add the desired item to the menu
 
-            attachSlot(new MenuSlotImpl(1, new ItemBuilder(Material.STONE).build(), data, onSlotClick -> {
+            attachSlot(new MenuSlotImpl<Void>(1, new ItemBuilder(Material.STONE).build(), data, onSlotClick -> {
                 // called when the player clicks on this slot
             }), menuContext);
             // ^ will add the desired item to the menu and will set current slot data to the passed one.
