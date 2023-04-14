@@ -85,8 +85,9 @@ public class TestPaginatedMenu extends PaginatedMenu<Player, Void> {
     }
 
     @Override
-    public void onItemClick(MenuSlotClick onClick) {
+    public void onItemClick(MenuSlotClick<Player> onClick) {
         // called when a paginated item is clicked
+        // to get the current clicked player use onClick.getMenuSlot().getData()
     }
 
 }
