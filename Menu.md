@@ -164,6 +164,12 @@ public class TestNormalMenu extends NormalMenu<Void> {
                 // called when the player clicks on this slot
             }), menuContext);
             // ^ will add the desired item to the menu
+
+            attachSlot(new MenuSlotImpl(1, new ItemBuilder(Material.STONE).build(), data, onSlotClick -> {
+                // called when the player clicks on this slot
+            }), menuContext);
+            // ^ will add the desired item to the menu and will set current slot data to the passed one.
+            // you can get the slot data by using menuSlot.getData()
         };
     }
 
