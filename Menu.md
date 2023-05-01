@@ -57,11 +57,7 @@ public class TestPaginatedMenu extends PaginatedMenu<Player, Void> {
     }
 
     public TestPaginatedMenu(MenuConfig menuConfig) {
-        super(menuConfig,
-                "XXXXXXXXX",
-                "XOOOOOOOX",
-                "XXX<X>XXX"
-        );
+        super(menuConfig);
     }
 
     @Override
@@ -93,21 +89,39 @@ public class TestPaginatedMenu extends PaginatedMenu<Player, Void> {
 }
 ```
 
-#### PaginatedMenu constructor
-```java
-public PaginatedMenu(MenuConfig menuConfig, String... layout) {}
-```
-layout is used to define where paginated items will be placed.
+## Layout
+layout is used to define where paginated/ornament items will be placed in the menu.
+
 <br>
-**X** = the slot to ignore
+**X** = used for empty slots
 <br>
-**O** = the slot to place the item
+**O** = the slot to place the paginated item
 <br>
 **<** = the slot to place the previous page item
 <br>
 **>** = the slot to place the item next page item
 <br>
 the layout should be exactly as a minecraft inventory and need to match the amount of rows from the MenuConfig class.
+
+#### Ornament items
+you can add an item placeholder throught the layout config:
+```
+    layout:
+      value:
+        - "XXXXTXXXX"
+        - "XXXXXXXXX"
+        - "XOOOXXXXX"
+        - "XOOOXXXXX"
+        - "X<X>XXXXX"
+        - "XXXXXXXXX"
+      placeholders:
+        t:
+          useCustomNameAndLore: false
+          id: "CHEST"
+          data: 0
+          glow: false
+```
+with this configuration, the char T will be replaced with a chest item.
 
 ## MenuConfig
 For the MenuConfig implementation, check [MenuConfig class](https://github.com/Warsade-Development/WarsadeCore/blob/master/src/main/java/com/warsade/core/config/providers/MenuConfig.java)
@@ -118,6 +132,17 @@ Menus:
   testMenuConfig:
     name: "Menu name"
     rows: 3
+    layout:
+      value:
+        - "XXXXTXXXX"
+        - "XXXXXXXXX"
+        - "XXXXXXXXX"
+      placeholders:
+        t:
+          useCustomNameAndLore: false
+          id: "CHEST"
+          data: 0
+          glow: false
     items: # this won't be added automatically to the menu, you'll need to get all items throught Menu#getMenuConfig().getItems() and attach them menually.
       default:
         name: "Item name"
